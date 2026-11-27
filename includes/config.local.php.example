@@ -1,0 +1,32 @@
+<?php
+// Copy this file to config.local.php and fill it in. It is git-ignored and overrides the defaults in db.php.
+
+// ---- Database (Hostinger: hPanel -> Databases -> MySQL Databases) ----
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'u123456789_phishwise');
+define('DB_USER', 'u123456789_phishuser');
+define('DB_PASS', 'the-password-you-set');
+define('APP_DEBUG', false);            // keep false on a live site
+
+// ---- Site address: REQUIRED on a live host so emailed links can't be tampered with ----
+define('APP_URL', 'https://yourdomain.com');        // include the folder if the site is in one, e.g. https://yourdomain.com/phishwise
+
+// ---- Encrypts two-step secrets in the database. Use any long random text and never change it later. ----
+define('APP_SECRET', 'replace-with-a-long-random-string');
+
+// ---- Email (password reset). Hostinger: create a mailbox in hPanel -> Emails, then use its details ----
+define('MAIL_TRANSPORT', 'smtp');                   // 'log' = just write to the error log (testing), 'mail', or 'smtp'
+define('MAIL_FROM', 'no-reply@yourdomain.com');     // must be a mailbox on your domain
+define('MAIL_FROM_NAME', 'PhishWise');
+define('SMTP_HOST', 'smtp.hostinger.com');
+define('SMTP_PORT', 465);
+define('SMTP_SECURE', 'ssl');                       // 465 = 'ssl', 587 = 'tls'
+define('SMTP_USER', 'no-reply@yourdomain.com');     // the full mailbox address
+define('SMTP_PASS', 'the-mailbox-password');
+
+// ---- Certificates ----
+// define('CERT_PASS_PERCENT', 80);                 // best quiz AND simulation score needed
+
+// Only if you must see the real error on the live site: uncomment for a minute, then remove again.
+// define('APP_DEBUG', true);
+// define('APP_DEBUG_REMOTE', true);

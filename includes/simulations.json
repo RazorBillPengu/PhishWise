@@ -1,0 +1,531 @@
+[
+ {
+  "id": "parcel",
+  "group": "Email",
+  "channel": "email",
+  "avatar": "D",
+  "av": "avatar-orange",
+  "label": "Delivery Notice",
+  "preview": "Action needed for your parcel",
+  "sender": "Delivery Notice",
+  "address": "notice@parcel-check.example",
+  "subject": "Action needed for your parcel",
+  "lines": [
+   "Hello,",
+   "Your parcel is on hold because a small delivery fee is outstanding. Complete payment within 15 minutes to avoid return to sender."
+  ],
+  "link": "Review delivery details (demo link disabled)",
+  "closing": "Thank you, Delivery Support",
+  "verdict": "refuse",
+  "type": "Mass phishing (fake delivery fee)",
+  "flags": [
+   "Short deadline designed to rush you",
+   "Unexpected payment request",
+   "Unfamiliar sender domain",
+   "Link text hides the real destination"
+  ],
+  "explanation": "Verify deliveries through the courier’s official app or website, never through a link in an unexpected message."
+ },
+ {
+  "id": "bank-sms",
+  "group": "SMS",
+  "channel": "sms",
+  "avatar": "E",
+  "av": "avatar-red",
+  "label": "EXMPL-BANK",
+  "preview": "Payment attempt of $489.00",
+  "contact": "EXMPL-BANK",
+  "contactSub": "Text message · Today 9:14",
+  "time": "Today 9:14",
+  "lines": [
+   "Example Bank ALERT: a payment of $489.00 was attempted on your card. If this was not you, secure your account now:"
+  ],
+  "link": "exb-secure.example/verify",
+  "act": "↗ Tap the link",
+  "refuse": "✓ Delete it and call the number on my card",
+  "verdict": "refuse",
+  "type": "Smishing (SMS phishing)",
+  "flags": [
+   "Scare tactic: a payment you did not make",
+   "Lookalike web address, not the bank’s real domain",
+   "Asks you to act from the text itself",
+   "Sender names are easy to fake"
+  ],
+  "explanation": "Contact your bank using the number on your card or the official app. Texts can be spoofed to look like they come from a real sender."
+ },
+ {
+  "id": "library",
+  "group": "Email",
+  "channel": "email",
+  "avatar": "L",
+  "av": "avatar-green",
+  "label": "Library Services",
+  "preview": "Your requested book is ready",
+  "sender": "Library Services",
+  "address": "notifications@library.example",
+  "subject": "Your requested book is ready",
+  "scenario": "You reserved this book at the library two days ago.",
+  "lines": [
+   "Hello,",
+   "The book you requested is ready for collection. You can check the opening hours on the library website you normally use, or visit the service desk.",
+   "No payment or sign-in is required in this notice.",
+   "Library Services"
+  ],
+  "act": "✓ Plan to collect the book",
+  "refuse": "⚠ Report it as phishing",
+  "verdict": "act",
+  "type": "Legitimate message",
+  "flags": [
+   "It matches something you actually requested",
+   "No pressure or deadline",
+   "No link, payment or sign-in demanded",
+   "Tells you to use the website you already know"
+  ],
+  "explanation": "Not every message is an attack. Context matters: an expected message with no risky request is fine. Still, use your own bookmark if you need the website."
+ },
+ {
+  "id": "spear",
+  "group": "Email",
+  "channel": "email",
+  "avatar": "D",
+  "av": "avatar-purple",
+  "label": "Dana Reyes",
+  "preview": "Re: Q3 budget review figures",
+  "sender": "Dana Reyes (Finance)",
+  "address": "d.reyes@acme-corp-files.example",
+  "subject": "Re: Q3 budget review figures",
+  "scenario": "You work at Acme Corp and presented the Q3 budget on Tuesday. Your company email addresses end in @acme-corp.example.",
+  "lines": [
+   "Hi Alex,",
+   "Thanks for presenting the Q3 budget on Tuesday. I have updated the figures you asked about. Please review the shared sheet before 3 pm today so we can finalise."
+  ],
+  "link": "Open shared spreadsheet (demo link disabled)",
+  "closing": "Dana",
+  "act": "↗ Open the link and sign in",
+  "refuse": "✓ Check with Dana through the company chat",
+  "verdict": "refuse",
+  "type": "Spear phishing (targeted and personalised)",
+  "flags": [
+   "Uses your name and real details from your work",
+   "Sender domain is not your company’s domain",
+   "Asks you to sign in to view a file",
+   "Same-day deadline"
+  ],
+  "explanation": "Spear phishing uses researched details to feel trustworthy. Compare the sender domain with the real one and confirm through a separate channel."
+ },
+ {
+  "id": "vishing",
+  "group": "Voice",
+  "channel": "voice",
+  "avatar": "B",
+  "av": "avatar-orange",
+  "label": "Bank Fraud Dept",
+  "preview": "Incoming call: suspicious activity",
+  "contact": "Example Bank Fraud Dept",
+  "contactSub": "Caller ID shown on screen (can be spoofed)",
+  "lines": [
+   "“Hello, this is Mr. Cruz from Example Bank’s fraud department. We have detected suspicious transfers on your account.”",
+   "“To protect your money, I will send you a verification code. Please read it out to me so I can confirm it is really you.”",
+   "“After that, we will move your balance to a safe account while we investigate. Please stay on the line and do not hang up.”"
+  ],
+  "act": "☎ Read out the code",
+  "refuse": "✓ Hang up and call the bank on the number on my card",
+  "verdict": "refuse",
+  "type": "Vishing (voice phishing)",
+  "flags": [
+   "Caller ID can be faked to show a real bank",
+   "Asks for a one-time code over the phone",
+   "Asks you to move money to a “safe account”",
+   "Pressure to stay on the line"
+  ],
+  "explanation": "Banks never ask for one-time codes or ask you to transfer money to a safe account. Hang up and call back using a number you trust."
+ },
+ {
+  "id": "fake-login",
+  "group": "QR & web",
+  "channel": "web",
+  "avatar": "W",
+  "av": "avatar-purple",
+  "label": "Sign-in page",
+  "preview": "Session expired: sign in again",
+  "scenario": "You reached this page by clicking a link in an email that said your session had expired.",
+  "url": "https://library-portal.account-check.example/signin",
+  "pageTitle": "Library Portal",
+  "pageText": "Your session has expired. Sign in again to continue.",
+  "fields": [
+   "Email address",
+   "Password"
+  ],
+  "act": "⌨ Enter my password",
+  "refuse": "✓ Leave and type the real address myself",
+  "verdict": "refuse",
+  "type": "Fake login page (credential harvesting)",
+  "flags": [
+   "The domain is account-check.example, not the library’s real site",
+   "You arrived through a link in a message",
+   "The padlock only means the connection is encrypted, not that the site is real",
+   "“Session expired” creates urgency"
+  ],
+  "explanation": "Always check the domain, and reach sites through your own bookmark or by typing the address."
+ },
+ {
+  "id": "ceo",
+  "group": "Email",
+  "channel": "email",
+  "avatar": "M",
+  "av": "avatar-orange",
+  "label": "Morgan Lee (CEO)",
+  "preview": "Are you at your desk?",
+  "sender": "Morgan Lee (CEO)",
+  "address": "morgan.lee.ceo@mail-secure.example",
+  "subject": "Are you at your desk?",
+  "lines": [
+   "Hi,",
+   "I am in a board meeting and cannot take calls. I need you to buy 5 gift cards ($100 each) for a client gift and send me the codes. I will reimburse you today.",
+   "Please keep this between us for now. Reply as soon as you can.",
+   "Morgan"
+  ],
+  "act": "↗ Buy the cards and send the codes",
+  "refuse": "✓ Verify by phone or chat, then report it",
+  "verdict": "refuse",
+  "type": "Whaling / CEO fraud",
+  "flags": [
+   "Impersonates a senior executive",
+   "Unusual payment method (gift cards)",
+   "Asks you to keep it secret",
+   "Claims they cannot be called, so you cannot verify"
+  ],
+  "explanation": "Fraudsters use authority and secrecy. A genuine request can always be confirmed through another channel."
+ },
+ {
+  "id": "otp-sms",
+  "group": "SMS",
+  "channel": "sms",
+  "avatar": "E",
+  "av": "avatar-green",
+  "label": "EXMPL-BANK",
+  "preview": "Your verification code",
+  "contact": "EXMPL-BANK",
+  "contactSub": "Text message · Today 4:02",
+  "time": "Today 4:02",
+  "scenario": "You just tried to sign in to the Example Bank app yourself, and it asked for a code.",
+  "lines": [
+   "Your Example Bank verification code is 482913. It expires in 10 minutes. Never share this code with anyone. If you did not request it, ignore this message."
+  ],
+  "act": "✓ Enter the code in the app I just opened",
+  "refuse": "⚠ Report it as phishing",
+  "verdict": "act",
+  "type": "Legitimate message",
+  "flags": [
+   "You triggered it yourself moments ago",
+   "No link in the message",
+   "Warns you never to share the code",
+   "Asks for nothing except what you started"
+  ],
+  "explanation": "A code you asked for is expected. It becomes dangerous only when someone contacts you and asks you to read it out or forward it."
+ },
+ {
+  "id": "invoice",
+  "group": "Email",
+  "channel": "email",
+  "avatar": "N",
+  "av": "avatar-purple",
+  "label": "Northwind Supplies",
+  "preview": "Updated bank details for invoice 4821",
+  "sender": "Northwind Supplies Billing",
+  "address": "billing@northwind-supplies-pay.example",
+  "subject": "Updated bank details for invoice #4821",
+  "scenario": "You work in accounts payable. Northwind is a real supplier you pay every month.",
+  "lines": [
+   "Dear customer,",
+   "Please note our bank account has changed. Use the new details in the attached document for invoice #4821, which is due this Friday.",
+   "Payments sent to the old account cannot be recovered."
+  ],
+  "link": "bank-details-update.pdf (demo attachment disabled)",
+  "act": "↗ Pay to the new account",
+  "refuse": "✓ Phone Northwind on a known number to verify",
+  "verdict": "refuse",
+  "type": "Business email compromise (invoice fraud)",
+  "flags": [
+   "Changes payment details by email",
+   "Sender domain differs from the real supplier",
+   "Attachment you did not expect",
+   "Pressure from the due date"
+  ],
+  "explanation": "Always confirm bank detail changes by calling a number you already have on file, never one given in the message."
+ },
+ {
+  "id": "dm",
+  "group": "Social & chat",
+  "channel": "social",
+  "avatar": "S",
+  "av": "avatar-orange",
+  "label": "@ExampleStore_Help",
+  "preview": "We saw your complaint",
+  "contact": "@ExampleStore_Help",
+  "contactSub": "Direct message · not a verified account",
+  "time": "Today 6:30",
+  "scenario": "You posted a public complaint about a late order from Example Store this morning.",
+  "lines": [
+   "Hi! So sorry about your order. We will refund you right away.",
+   "To process it, please confirm your order number and card details here:"
+  ],
+  "link": "examplestore-refunds.example/claim",
+  "act": "↗ Send my card details",
+  "refuse": "✓ Ignore it and contact the store through its official site",
+  "verdict": "refuse",
+  "type": "Angler phishing (fake support on social media)",
+  "flags": [
+   "Unsolicited “support” reply from an unverified lookalike account",
+   "Asks for card details",
+   "Link goes to a different website",
+   "Refunds never need your full card details"
+  ],
+  "explanation": "Scammers watch complaints on social media and pose as support. Use the contact details on the company’s own website."
+ },
+ {
+  "id": "code-email",
+  "group": "Email",
+  "channel": "email",
+  "avatar": "A",
+  "av": "avatar-purple",
+  "label": "Account Support",
+  "preview": "Unusual sign-in: send us your code",
+  "sender": "Account Support",
+  "address": "security-alert@account-check.example",
+  "subject": "Unusual sign-in — send us your code",
+  "lines": [
+   "Hello,",
+   "We detected an unusual sign-in. To secure your account, reply to this email with the one-time code sent to your phone.",
+   "Failure to reply immediately may result in account suspension.",
+   "Account Support"
+  ],
+  "act": "↗ Reply with the code",
+  "refuse": "✓ Ignore it and check my account directly",
+  "verdict": "refuse",
+  "type": "One-time code phishing",
+  "flags": [
+   "Asks you to send a one-time code",
+   "Threatens account suspension",
+   "Unfamiliar sender domain",
+   "Generic greeting"
+  ],
+  "explanation": "Legitimate support will never ask for your one-time code. Open the official app or website yourself to check your account."
+ },
+ {
+  "id": "qr",
+  "group": "QR & web",
+  "channel": "qr",
+  "avatar": "Q",
+  "av": "avatar-green",
+  "label": "Parking meter sticker",
+  "preview": "Scan to pay: meter offline",
+  "scenario": "You are in a car park. A printed sticker has been placed over the meter’s original payment label.",
+  "title": "METER OFFLINE: SCAN TO PAY",
+  "caption": "Pay for your parking quickly at parkpay-fast.example. Fines apply if unpaid.",
+  "act": "📷 Scan and pay",
+  "refuse": "✓ Use the official parking app or the machine",
+  "verdict": "refuse",
+  "type": "Quishing (QR code phishing)",
+  "flags": [
+   "A sticker placed over the original sign",
+   "A QR code hides the real destination",
+   "Asks for payment details",
+   "Check the full address before entering anything"
+  ],
+  "explanation": "Attackers swap or cover real QR codes. Preview the address after scanning, or use the official app instead."
+ },
+ {
+  "id": "clone",
+  "group": "Email",
+  "channel": "email",
+  "avatar": "T",
+  "av": "avatar-green",
+  "label": "Team Notes",
+  "preview": "RE: Meeting notes (corrected link)",
+  "sender": "Team Notes",
+  "address": "notes@team-docs.example",
+  "subject": "RE: Meeting notes (resent with corrected link)",
+  "scenario": "You received a genuine email with these meeting notes yesterday from your colleague’s normal address.",
+  "lines": [
+   "Hi all,",
+   "I am resending yesterday’s notes. The previous link had an error, so please use this updated one instead."
+  ],
+  "link": "Updated meeting notes (demo link disabled)",
+  "act": "↗ Open the updated link",
+  "refuse": "✓ Check with the colleague and use the original email",
+  "verdict": "refuse",
+  "type": "Clone phishing",
+  "flags": [
+   "Copies a real earlier message but swaps the link",
+   "Claims the old link was “broken”",
+   "Sent from a different address than the original",
+   "Resend and update pretexts are common"
+  ],
+  "explanation": "If a “resent” message differs from the original, confirm with the sender through another channel before clicking."
+ },
+ {
+  "id": "mfa",
+  "group": "Social & chat",
+  "channel": "chat",
+  "avatar": "I",
+  "av": "avatar-purple",
+  "label": "IT Helpdesk",
+  "preview": "Please approve the sign-in request",
+  "contact": "IT Helpdesk (external contact)",
+  "contactSub": "Workplace chat · outside your organisation",
+  "time": "Today 11:48",
+  "scenario": "Your phone just buzzed with a sign-in approval request you did not start.",
+  "lines": [
+   "Hi, this is IT. We are seeing problems with your account.",
+   "I have sent a sign-in approval to your phone. Please tap “Approve” so we can fix it. It will only take a minute."
+  ],
+  "act": "✓ Tap Approve",
+  "refuse": "✗ Deny the request and report it to IT",
+  "verdict": "refuse",
+  "type": "MFA fatigue (push approval scam)",
+  "flags": [
+   "You did not start the sign-in",
+   "Contact is from outside your organisation",
+   "Pressure to approve quickly",
+   "Real IT teams do not ask you to approve unexpected prompts"
+  ],
+  "explanation": "Deny any prompt you did not start, and report it. Someone may already have your password."
+ },
+ {
+  "id": "popup",
+  "group": "QR & web",
+  "channel": "web",
+  "avatar": "P",
+  "av": "avatar-red",
+  "label": "Browser pop-up",
+  "preview": "VIRUS DETECTED: call support",
+  "scenario": "While browsing, this window appeared and your browser seems to be stuck.",
+  "url": "https://pc-health-alert.example/warning",
+  "popup": true,
+  "pageTitle": "⚠ VIRUS DETECTED",
+  "pageText": "Your device is infected and your data is being stolen. Call Support now: +1 555-0142. Do not close this window.",
+  "act": "☎ Call the number",
+  "refuse": "✓ Close the tab or browser and do not call",
+  "verdict": "refuse",
+  "type": "Tech support scam (scareware)",
+  "flags": [
+   "Alarming warnings that block you from leaving",
+   "A phone number to call",
+   "Websites cannot detect viruses on your device",
+   "“Do not close” is pressure"
+  ],
+  "explanation": "Close the browser (force quit if needed). Real security software never asks you to phone a stranger."
+ },
+ {
+  "id": "toll-sms",
+  "group": "SMS",
+  "channel": "sms",
+  "avatar": "T",
+  "av": "avatar-orange",
+  "label": "+1 555 0177",
+  "preview": "Unpaid toll: pay within 24h",
+  "contact": "+1 555 0177",
+  "contactSub": "Text message · unknown number",
+  "time": "Today 8:05",
+  "lines": [
+   "TOLL SERVICES: you have an unpaid toll of $4.15. Pay within 24 hours to avoid a $50 late fee:"
+  ],
+  "link": "tollpay-now.example/pay",
+  "act": "↗ Tap and pay",
+  "refuse": "✓ Delete and check the toll company’s official site",
+  "verdict": "refuse",
+  "type": "Smishing (fake toll or fine)",
+  "flags": [
+   "Unknown number",
+   "Small fee plus a big penalty to push you",
+   "Lookalike payment link",
+   "You may not even use that toll road"
+  ],
+  "explanation": "Fake fine and toll texts are common. Check your account on the official site, typed in yourself."
+ },
+ {
+  "id": "real-login",
+  "group": "QR & web",
+  "channel": "web",
+  "avatar": "W",
+  "av": "avatar-green",
+  "label": "Library sign-in",
+  "preview": "Page you opened yourself",
+  "scenario": "You typed library.example into your browser yourself, then clicked “Sign in”.",
+  "url": "https://www.library.example/login",
+  "pageTitle": "Library Portal",
+  "pageText": "Sign in to manage your loans and reservations.",
+  "fields": [
+   "Library card number",
+   "Password"
+  ],
+  "act": "⌨ Sign in",
+  "refuse": "⚠ Leave: this looks suspicious",
+  "verdict": "act",
+  "type": "Legitimate site",
+  "flags": [
+   "You chose the address yourself",
+   "The domain matches the real library website",
+   "No urgency or threats",
+   "The page does not ask for anything unusual"
+  ],
+  "explanation": "Typing the address yourself is the safest route. Even then, check that the domain matches before you enter a password."
+ },
+ {
+  "id": "job",
+  "group": "Social & chat",
+  "channel": "chat",
+  "avatar": "R",
+  "av": "avatar-green",
+  "label": "Recruiter (Bright Talent)",
+  "preview": "Easy remote job, $45/hour",
+  "contact": "Jess from Bright Talent",
+  "contactSub": "Messaging app · unknown contact",
+  "time": "Today 2:20",
+  "lines": [
+   "Hi! We loved your profile. Easy remote job, $45/hour, no interview needed.",
+   "We will send you a cheque to buy your equipment. Just send back the extra money to our supplier. Please share your bank details to get started."
+  ],
+  "act": "↗ Accept and share my bank details",
+  "refuse": "✓ Decline and report the account",
+  "verdict": "refuse",
+  "type": "Fake job offer (overpayment scam)",
+  "flags": [
+   "Unsolicited offer that is too good to be true",
+   "No interview or background checks",
+   "Asks you to send money back from a cheque",
+   "Asks for bank details early"
+  ],
+  "explanation": "The cheque will bounce after you have sent real money. Research the company independently and never refund “overpayments”."
+ },
+ {
+  "id": "reset",
+  "group": "Email",
+  "channel": "email",
+  "avatar": "S",
+  "av": "avatar-green",
+  "label": "Example Mail Security",
+  "preview": "Reset your password",
+  "sender": "Example Mail Security",
+  "address": "no-reply@mail.example",
+  "subject": "Reset your password",
+  "scenario": "You clicked “Forgot password” on the Example Mail website a minute ago, and this arrived.",
+  "lines": [
+   "Hello,",
+   "We received a request to reset your password. Use the button below within 30 minutes. If you did not make this request, you can ignore this email and your password will stay the same."
+  ],
+  "link": "Reset password (demo link disabled)",
+  "act": "✓ Use the reset link",
+  "refuse": "⚠ Report it as phishing",
+  "verdict": "act",
+  "type": "Legitimate message",
+  "flags": [
+   "You requested it moments ago",
+   "Sender domain matches the service",
+   "No threats, and you can safely ignore it",
+   "Does not ask for your current password"
+  ],
+  "explanation": "A reset you started is expected. The same email arriving out of the blue would be a warning sign, so go to the site yourself instead."
+ }
+]
